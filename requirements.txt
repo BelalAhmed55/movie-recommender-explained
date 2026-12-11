@@ -1,0 +1,8 @@
+# Notebook: runs on free Google Colab (Python 3.10+). Colab already has all of these except kagglehub.
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+numba>=0.58
+pyarrow>=14
+matplotlib>=3.7
+kagglehub>=0.3

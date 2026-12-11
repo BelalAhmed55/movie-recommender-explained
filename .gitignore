@@ -1,0 +1,16 @@
+# private notes, never pushed
+DOCUMENTATION.md
+DOCUMENTATION.pdf
+docs_private/
+
+# environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# data is downloaded by the notebook, never committed
+/data/
+*.csv
+!app/data/tags.csv
+*.zip

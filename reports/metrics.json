@@ -1,0 +1,127 @@
+{
+  "data": {
+    "ratings": 20000263,
+    "users": 138493,
+    "movies": 27278,
+    "rated_movies": 26744,
+    "user_tags": 465564,
+    "genome_movies": 10381,
+    "genome_tags": 1128
+  },
+  "split": {
+    "train": 16000211,
+    "test": 3999029,
+    "test_dropped_unseen_movie": 1023,
+    "random_state": 42
+  },
+  "toy_story_check": {
+    "plain_cosine": {
+      "Toy Story 2 (1999)": 5,
+      "Monsters, Inc. (2001)": 32,
+      "Bug's Life, A (1998)": 38
+    },
+    "adjusted_cosine": {
+      "Toy Story 2 (1999)": 1,
+      "Monsters, Inc. (2001)": 2,
+      "Bug's Life, A (1998)": 12
+    },
+    "matrix_factorization": {
+      "Toy Story 2 (1999)": 1,
+      "Monsters, Inc. (2001)": 2,
+      "Bug's Life, A (1998)": 3
+    }
+  },
+  "mf_settings": {
+    "k": 64,
+    "reg": 0.02,
+    "epochs": 20,
+    "lr": 0.007,
+    "grid": [
+      [
+        64,
+        0.02
+      ],
+      [
+        64,
+        0.05
+      ],
+      [
+        128,
+        0.05
+      ]
+    ],
+    "validation_rmse": {
+      "k=64, reg=0.02": 0.7847,
+      "k=64, reg=0.05": 0.7893,
+      "k=128, reg=0.05": 0.7872
+    }
+  },
+  "rmse_test": {
+    "Global mean": 1.0523,
+    "User + movie bias": 0.8579,
+    "Item-based kNN (adjusted cosine, k=10)": 0.8264,
+    "Item-based kNN (adjusted cosine, k=30)": 0.8249,
+    "Item-based kNN (adjusted cosine, k=50)": 0.825,
+    "Matrix factorization (k=64)": 0.7795
+  },
+  "top10_test": {
+    "users": 5000,
+    "Most popular": {
+      "Precision@10": 0.113,
+      "Recall@10": 0.1019,
+      "Catalog coverage": 0.0073,
+      "Median training ratings of recommended movies": 41693.0
+    },
+    "Item-based (adjusted cosine)": {
+      "Precision@10": 0.1555,
+      "Recall@10": 0.1339,
+      "Catalog coverage": 0.1419,
+      "Median training ratings of recommended movies": 23895.0
+    },
+    "Matrix factorization": {
+      "Precision@10": 0.0544,
+      "Recall@10": 0.0421,
+      "Catalog coverage": 0.2114,
+      "Median training ratings of recommended movies": 3229.0
+    }
+  },
+  "neighbour_search": {
+    "min_train_ratings": 50,
+    "movies": 9903,
+    "neighbours_kept": 50
+  },
+  "explanations": {
+    "min_relevance": 0.5,
+    "app_movies": 9637,
+    "Item-based (adjusted cosine)": {
+      "median_shared": 11.0,
+      "share_ge1": 0.9998,
+      "share_ge5": 0.762,
+      "share_ge10": 0.5437
+    },
+    "Matrix factorization": {
+      "median_shared": 11.0,
+      "share_ge1": 0.9999,
+      "share_ge5": 0.7781,
+      "share_ge10": 0.5384
+    },
+    "Tag genome (content only)": {
+      "median_shared": 20.0,
+      "share_ge1": 1.0,
+      "share_ge5": 0.9489,
+      "share_ge10": 0.8257
+    },
+    "Random pairs (reference)": {
+      "median_shared": 4.0,
+      "share_ge1": 0.9992,
+      "share_ge5": 0.437,
+      "share_ge10": 0.1856
+    }
+  },
+  "app_files_mb": {
+    "movies.parquet": 0.32,
+    "tags.csv": 0.02,
+    "recommendations.parquet": 3.34
+  },
+  "runtime_minutes": 10.4
+}
