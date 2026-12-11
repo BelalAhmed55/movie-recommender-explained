@@ -1,5 +1,9 @@
 # Movie Recommender that explains itself (MovieLens 20M)
 
+### 🎬 [Try it live: movie-recommender-explained.streamlit.app](https://movie-recommender-explained.streamlit.app/)
+Pick any of 9,637 movies and get 10 recommendations, each with the tags it shares with your pick.
+(Free hosting: if nobody has opened the app for a while, it sleeps. Click the wake-up button and give it about a minute.)
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BelalAhmed55/movie-recommender-explained/blob/main/notebooks/explained_movie_recommender.ipynb)
 
 **The problem.** Most recommenders say "you liked Toy Story, watch Monsters, Inc." and give no reason.
@@ -93,11 +97,14 @@ Example, from the notebook (item-based, picked *The Matrix*):
 | Memento (2000) | carrie-anne moss, confusing, philosophy |
 
 ## Demo app
+**Live:** https://movie-recommender-explained.streamlit.app/ (Streamlit Community Cloud, deployed from this repo).
+
 `app/streamlit_app.py`: pick a movie, choose one of three methods (item-based, matrix factorization, tags only), and get
 10 recommendations with their shared tags. It loads only 3.7 MB of precomputed files in `app/data/` (written by the notebook),
 never the 20M ratings.
 
-![App screenshot](reports/figures/app_screenshot.png)
+![The app: Toy Story with the item-based model (left) and The Matrix with tags only (right)](reports/figures/app_screenshot.png)
+*Left: Toy Story, item-based model. Right: The Matrix, tags only.*
 
 ## Limits
 - **Random split.** Test ratings come from the whole 1995-2015 period, so the models partly use later ratings to predict earlier
